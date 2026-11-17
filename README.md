@@ -10,9 +10,8 @@ This repository accompanies the manuscript submitted to **IEEE Transactions on I
 
 HTTPS encryption prevents passive network monitors from directly accessing webpage content and complete HTTP request paths, but packet-level characteristics such as packet sizes, transmission directions, and arrival times remain observable.
 
-PhishOnset uses these characteristics to distinguish phishing website visits from benign website visits and to make detection decisions as traffic arrives.
+PhishOnset uses these characteristics to distinguish phishing website visits from benign website visits and to make detection decisions as traffic arrives. The framework consists of two complementary streams: 
 
-The framework consists of two complementary streams: 
 -   **Micro Stream --- Burst-Aware Mamba (BAMamba):** Models fine-grained packet-level temporal patterns by incorporating inter-packet intervals and burst boundaries into Mamba's state-space discretization.
 -   **Macro Stream --- Incremental Traffic Statistics:** Maintains and updates cumulative traffic statistics as packets arrive. Its features are selected by considering both their class-discriminative power and their sensitivity to traffic perturbations.
 -   **Temporal Synchronization and Fusion:** Combines the micro- and macro-stream representations at corresponding observation stages to support progressive phishing detection from partial traffic traces.
