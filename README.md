@@ -12,29 +12,12 @@ HTTPS encryption prevents passive network monitors from directly accessing webpa
 
 PhishOnset uses these characteristics to distinguish phishing website visits from benign website visits and to make detection decisions as traffic arrives.
 
-The framework consists of two complementary streams: a micro stream based on Burst-Aware Mamba (BAMamba), which models packet-level temporal patterns using inter-packet intervals and burst boundaries, and an incremental macro stream, which updates cumulative traffic statistics and selects features according to their class-discriminative power and sensitivity to traffic perturbations.
+The framework consists of two complementary streams: 
+-   **Micro Stream --- Burst-Aware Mamba (BAMamba):** Models fine-grained packet-level temporal patterns by incorporating inter-packet intervals and burst boundaries into Mamba's state-space discretization.
+-   **Macro Stream --- Incremental Traffic Statistics:** Maintains and updates cumulative traffic statistics as packets arrive. Its features are selected by considering both their class-discriminative power and their sensitivity to traffic perturbations.
+-   **Temporal Synchronization and Fusion:** Combines the micro- and macro-stream representations at corresponding observation stages to support progressive phishing detection from partial traffic traces.
 
-The two streams are temporally synchronized and fused at each observation stage to support early phishing detection and improve robustness against adversarial traffic perturbations.
-
-
-PhishOnset consists of two complementary streams:
-
--   **Micro Stream --- Burst-Aware Mamba (BAMamba):** Models
-    fine-grained packet-level temporal patterns by incorporating
-    inter-packet intervals and burst boundaries into Mamba's state-space
-    discretization.
--   **Macro Stream --- Incremental Traffic Statistics:** Maintains and
-    updates cumulative traffic statistics as packets arrive. Its
-    features are selected by considering both their class-discriminative
-    power and their sensitivity to traffic perturbations.
--   **Temporal Synchronization and Fusion:** Combines the micro- and
-    macro-stream representations at corresponding observation stages to
-    support progressive phishing detection from partial traffic traces.
-
-The framework addresses three connected requirements: accurate phishing
-website detection, early decisions from incomplete traffic, and
-robustness against adversarial traffic perturbations.
-
+The framework addresses three connected requirements: accurate phishing website detection, early decisions from incomplete traffic, and robustness against adversarial traffic perturbations.
 
 ---
 
